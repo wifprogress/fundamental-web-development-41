@@ -37,7 +37,6 @@ console.log(
     Total Price : Rp${totalPrice.toLocaleString(`id-ID`)}
     Discount    : ${discount}%
     Deduction   : Rp${deduction.toLocaleString(`id-ID`)}
-    Final Price : RP${finalPrice.toLocaleString(`id-ID`)}
-    
-    `,
+    Final Price : RP${finalPrice.toLocaleString(`id-ID`)}   
+  `,
 );
