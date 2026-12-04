@@ -1,0 +1,33 @@
+<script>
+  const inputNumber1 = Number(prompt(`angka pertama`));
+  const operator = prompt(`operator (+, -, *, /)`);
+  const inputNumber2 = Number(prompt(`angka kedua`));
+  let result = 0;
+
+  //   if (operator === `+`) {
+  //     result = inputNumber1 + inputNumber2;
+  //   } else if (operator === `-`) {
+  //     result = inputNumber1 - inputNumber2;
+  //   } else if (operator === `*`) {
+  //     result = inputNumber1 * inputNumber2;
+  //   } else {
+  //     result = inputNumber1 / inputNumber2;
+  //   }
+  //   alert(result);
+
+  switch (operator) {
+    case "+":
+      result = inputNumber1 + inputNumber2;
+      break;
+    case "-":
+      result = inputNumber1 - inputNumber2;
+      break;
+    case "*":
+      result = inputNumber1 * inputNumber2;
+      break;
+    case "/":
+      result = inputNumber1 / inputNumber2;
+      break;
+  }
+  alert(result);
+</script>

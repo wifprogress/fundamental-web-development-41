@@ -1,0 +1,34 @@
+<script>
+  const productsName = [
+    `Indomie Goreng`,
+    `Pepsodent`,
+    `Cheetos`,
+    `Oatside`,
+    `Sari Roti`,
+  ];
+  const productsPrice = [3100, 19000, 11000, 9800, 4500];
+  const productsStock = [200, 125, 300, 100, 350];
+
+  //   const productsList = Number(
+  //     prompt(`Cari harga dan sisa stock. ketik angka produk.
+  //   1. Indomie Goreng
+  //   2. Pepsodent
+  //   3. Cheetos
+  //   4. Oatside
+  //   5. Sari Roti`),
+  //   );
+
+  let printProduct = ``;
+
+  productsName.forEach((item, index) => {
+    printProduct += `${index + 1}. ${item} \n`;
+  });
+
+  let porduk = prompt(`${printProduct} \n Masukkan nomor produk `);
+
+  let productsIndex = porduk - 1;
+
+  alert(
+    `Hasil pencarian : ${productsName[productsIndex]}, Rp${productsPrice[productsIndex].toLocaleString()}, ${productsStock[productsIndex]}`,
+  );
+</script>
