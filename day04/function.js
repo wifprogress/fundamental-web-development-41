@@ -7,6 +7,11 @@ function greeting() {
   console.log(`Hello, World!`);
 }
 
+// let n = 6;
+// for (let i = 0; i < n; i++) {
+//   greeting();
+// }
+
 // Function Expression  : fungsi yang ada didalam variable?
 const welcome = function () {
   console.log(`Welcome1`);

@@ -16,7 +16,7 @@ console.log(`----------------`);
 //  Update Data
 const foods = [`ayam`, `daging`, `ikan`];
 foods[2] = `kucing`;
-foods[5] = `anjing`;
+foods[5] = `sapi`;
 console.log(foods);
 
 console.log(`-------------------`);
