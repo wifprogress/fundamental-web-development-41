@@ -1,0 +1,124 @@
+<script>
+  //   1. Write a function from a given array of mixed data types and return the sum of all the number
+  // a. Example : mixedArray = ["3", 1, "string", null, false, undefined, 2] → 3
+  //   {
+  console.log(`1`);
+
+  //     let mixedArray = ["3", 100, "string", null, false, undefined, 2];
+
+  //     function mixedAdd(mixedArray) {
+  //       let out = 0;
+
+  //       for (let i = 0; i < mixedArray.length; i++) {
+  //         if (Number.isFinite(mixedArray[i]) === true) {
+  //           out += mixedArray[i];
+  //         }
+  //       }
+
+  //       return out;
+  //     }
+
+  //     console.log(mixedAdd(mixedArray));
+  //   }
+  [
+    function sumItemOfNumber(mixArray) {
+      let totalNumber = 0;
+
+      mixArray;
+    },
+  ];
+
+  //   2. Write a function to insert multiple given integer (not an array) to an array and have a maximum size input. The
+  // array can only have a maximum size from a given input. (if the maximum size of the given input is 5 than the array
+  // can only contain 5 elements).
+  // a. Example :
+  // ■ maxSize = 5, given integers is 5, 10, 24, 3, 6, 7, 8
+  // The function will return [5, 10, 24, 3, 6]
+  {
+    console.log(`2`);
+
+    // let input = prompt(
+    //   `give any amount of integers, separate the numbers with comma ','`,
+    // );
+    let input = "5, 10, 24, 3, 6, 7, 8";
+    let inputSplit = input.split(",").map(Number);
+
+    let maxSize = 5;
+
+    console.log(inputSplit);
+
+    function returnIndex(inputSplit, maxSize) {
+      let out = [];
+
+      out = [inputSplit.slice(0, maxSize)];
+
+      return out;
+    }
+
+    console.log(returnIndex(inputSplit, maxSize));
+  }
+
+  // 3. Write a function that will combine 2 given array into one array
+  // a. Example : arr1 = [1, 2, 3], arr2 = [4, 5, 6] → [1, 2, 3, 4, 5, 6]
+  {
+    console.log(`3`);
+
+    let arr1 = [1, 2, 3];
+    let arr2 = [4, 5, 6];
+
+    function combineArray(arr1, arr2) {
+      let out = [];
+
+      out = arr1.concat(arr2);
+
+      return out;
+    }
+
+    console.log(combineArray(arr1, arr2));
+  }
+
+  //   4. Write a function to find duplicate values in an array
+  // a. Example : arr = [1, 2, 2, 2, 3, 3, 4, 5, 5] → [2, 3, 5]
+  //   looping pakai indexof
+  {
+    console.log(`4`);
+
+    let arr = [1, 3, 2, 3, 2, 2, 4, 5, 5];
+    let arrSorted = arr.sort((a, b) => a - b);
+
+    function findDuplicate(arr) {
+      let out = [];
+
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === arr[i + 1] && !out.includes(arr[i])) {
+          out.push(arr[i]);
+        }
+      }
+
+      return out;
+    }
+
+    console.log(findDuplicate(arr));
+  }
+
+  //   5. Write a function to find the difference in 2 given array
+  // a. Example : arr1 = [1, 2, 3, 4, 5], arr2 = [3, 4, 5, 6, 7] → [1, 2, 6, 7]
+  //   includes.
+  {
+    console.log(`5`);
+
+    let arr1 = [1, 2, 3, 4, 5];
+    let arr2 = [3, 4, 5, 6, 7];
+
+    function arrayDiff(arr1, arr2) {
+      let out = [
+        ...arr1.filter((item) => !arr2.includes(item)),
+        ...arr2.filter((item) => !arr1.includes(item)),
+      ];
+
+      return out;
+    }
+
+    console.log(arrayDiff(arr1, arr2));
+  }
+</script>

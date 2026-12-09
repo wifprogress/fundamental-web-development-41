@@ -1,0 +1,191 @@
+<script>
+  //   1. Write a function to get the lowest, highest and average value in the array (with and without sort function).
+  // a. Example : arr = [12, 5, 23, 18, 4, 45, 32] → {lowest : 4, highest: 45, average: 19.8xxx}
+  // {
+  console.log(`1`);
+
+  //   let arr = [12, 5, 23, 18, 4, 45, 32];
+
+  //   function getValue(arr) {
+  //     let min = Math.min(...arr);
+  //     let max = Math.max(...arr);
+  //     let sum = 0;
+
+  //     for (let num of arr) {
+  //       sum += num;
+  //     }
+
+  //     let avg = sum / arr.length;
+
+  //     return { min, max, avg };
+  //   }
+
+  //   console.log(getValue(arr));
+  // }
+
+  {
+    function findLowestHighest(numbers) {
+      let lowest = numbers[0]; // 3
+      let highest = numbers[0]; // 3
+      let totalNumbers = numbers[0]; // 3
+
+      for (let i = 1; i < numbers.length; i++) {
+        if (numbers[i] < lowest) lowest = numbers[i];
+        if (numbers[i] > highest) highest = numbers[i];
+        totalNumbers += numbers[i];
+      }
+
+      return `Lowest number is ${lowest}. Highest number is ${highest}. Average number is ${totalNumbers / numbers.length}`;
+    }
+
+    console.log(findLowestHighest([3, 15, 5, 1, 7, 9]));
+  }
+
+  {
+    function lowHighWithSort(numbers) {
+      let numbersSorted = numbers.sort((a, b) => a - b);
+      let numbersReduced = numbers.reduce(
+        (prevValue, currentValue) => prevValue + currentValue,
+        0,
+      );
+      let lowest = numbersSorted[0];
+      let highest = numbersSorted[numbers.length - 1];
+      let average = numbersReduced / numbers.length;
+
+      return `Lowest number is ${lowest}. Highest number is ${highest}. Average number is ${average}`;
+    }
+
+    console.log(lowHighWithSort([1, 100, 25, 50, 3]));
+  }
+
+  //   2. Write a function that takes an array of words and returns a string by concatenating the words in the array, separated
+  // by commas and - the last word - by an 'and'.
+  // a. Example : arr = ["apple", "banana", "cherry", "date"] → “apple,banana,cherry, and date”
+  // {
+  console.log(`2`);
+
+  //   let arr = ["apple", "banana", "cherry", "date", "mango"];
+
+  //   function separator(arr) {
+  //     let out = "";
+
+  //     for (let i = 0; i < arr.length; i++) {
+  //       if (i < arr.length - 1) {
+  //         out += `${arr[i]}, `;
+  //       } else {
+  //         out += `and ${arr[i]}`;
+  //       }
+  //     }
+
+  //     return out;
+  //   }
+
+  //   console.log(separator(arr));
+  // }
+
+  {
+    function concateArrString(arrStr) {
+      // 1. keluarkan string paling akhir dan tampung ke dalam variablel baru
+      let lastStr = arrStr.pop();
+
+      // 2. Join deret string dan tambahkan string yang paling akhir
+      return `${arrStr.join(`, `)}, and ${lastStr}`;
+    }
+
+    console.log(
+      concateArrString([`Anggur`, `Jeruk`, `Nanas`, `Mangga`, `Stroberi`]),
+    );
+  }
+
+  {
+    function concateArrStringWithoutMethod(arrStr) {
+      let concateStr = ``;
+
+      arrStr.forEach((val, idx) => {
+        if (idx === arrStr.length - 1) {
+          concateStr += `and ${val}`;
+        } else {
+          concateStr += `${val}, `;
+        }
+      });
+      console.log(concateStr);
+    }
+
+    concateArrStringWithoutMethod([
+      `Anggur`,
+      `Jeruk`,
+      `Nanas`,
+      `Mangga`,
+      `Stroberi`,
+    ]);
+  }
+
+  //   3. Write a function from a given array of numbers and return the second smallest number
+  // a. Example : numbers = [5, 3, 1, 7, 2, 6] → 2
+  // pakai .sort bisaa
+  {
+    console.log(`3`);
+
+    numbers = [5, 3, 1, 7, 2, 6];
+
+    function secondSmallest(numbers) {
+      let minIndex = numbers.indexOf(Math.min(...numbers));
+      numbers.splice(minIndex, 1);
+
+      let out = Math.min(...numbers);
+
+      return out;
+    }
+
+    console.log(secondSmallest(numbers));
+  }
+
+  //   4. Write a function to calculate each element in the same position from two arrays of integer. Assume both arrays are of
+  // the same length.
+  // a. Example : [1, 2, 3] + [3, 2, 1] → [4, 4, 4]
+  {
+    console.log(`4`);
+
+    let a = [1, 2, 3];
+    let b = [100, 200, 300];
+
+    function arrayAdd(a, b) {
+      let out = [];
+
+      for (let i = 0; i < a.length; i++) {
+        // let plus = a[i] + b[i];
+        // out.push(plus);
+
+        out.push(a[i] + b[i]);
+      }
+
+      return out;
+    }
+
+    console.log(arrayAdd(a, b));
+  }
+
+  //   5. Write a function that adds an element to the end of an array. However, the element should only be added if it is not
+  // already in the array.
+  // a. Example : arr = [1, 2, 3, 4], newElement = 4 → [1, 2, 3, 4]
+  // b. Example : arr = [1, 2, 3, 4], newElement = 7 → [1, 2, 3, 4, 7]
+  {
+    console.log(`5`);
+
+    let arr = [1, 2, 3, 4];
+    let newElement = 100;
+
+    function checkAdd(arr, newElement) {
+      let out = arr;
+
+      // bisa langsung !arr.includes(newElement)??????
+      if (arr.includes(newElement) === false) {
+        out.push(newElement);
+      }
+
+      return arr;
+    }
+
+    console.log(checkAdd(arr, newElement));
+  }
+</script>

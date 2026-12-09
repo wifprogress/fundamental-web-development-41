@@ -1,0 +1,21 @@
+<script>
+  let text = String(prompt(`Sentences goes here`));
+  let textSplit = text.split(" ");
+
+  function something(arr) {
+    let out = "";
+
+    for (let i = 0; i < arr.length; i++) {
+      if (i < arr.length - 1) {
+        out += `${arr[i]}, `;
+      } else {
+        out += `and ${arr[i]}`;
+      }
+    }
+    return out;
+  }
+
+  console.log(something(textSplit));
+
+  alert(something(textSplit));
+</script>
