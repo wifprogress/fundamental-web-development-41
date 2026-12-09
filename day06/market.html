@@ -1,0 +1,22 @@
+<script>
+  class product {
+    constructor(name, price, stock) {
+      this.name = name;
+      this.price = price;
+      this.stock = stock;
+    }
+  }
+
+  const products = [
+    new product(`Indomie`, 3100, 100),
+    new product(`Pepsodent`, 19000, 200),
+    new product(`PopMie`, 4000, 300),
+  ];
+
+  let printProduct = "";
+  products.forEach((item, index) => {
+    printProduct += index + 1 + ". " + item?.name + ". " + item?.stock + "\n";
+  });
+
+//   not done
+</script>

@@ -1,0 +1,67 @@
+<script>
+  // Product Structure
+
+  // query product
+  // quantity check
+  // display total
+
+  //   const products = [
+  //     { name: "Indomie", price: 3100, stock: 10 },
+  //     { name: "Aqua", price: 10000, stock: 20 },
+  //     { name: "Tissue", price: 7500, stock: 30 },
+  //   ];
+
+  //   let printQuery = "";
+  //   products.forEach((item, index) => {
+  //     //item == value
+  //     printQuery += `${index + 1}. ${item.name}: Rp${item.price}. Stock: ${item.stock}. \n`;
+  //   });
+
+  class Product {
+    constructor(name, price, stock) {
+      this.name = name;
+      this.price = price;
+      this.stock = stock;
+    }
+  }
+
+  const products = [
+    new Product(`indomie`, 3100, 100),
+    new Product(`Pepsodent`, 19000, 200),
+    new Product(`Teh Botol`, 6000, 3000),
+  ];
+
+  let printProducts = "";
+  products.forEach((value, index) => {
+    printProducts += `${index + 1}. ${value.name}: Rp${value.price}. Stock: ${value.stock}. \n`;
+  });
+
+  // Do While : karena menunggu user input (DO) kemudian menjalankan program (WHILE)
+
+  do {
+    var selectedProducts = Number(
+      prompt(`${printProducts} \n Input product number to buy:`),
+    );
+
+    if (selectedProducts < 1 || selectedProducts > products.length) {
+      alert(`product not found`);
+    }
+    // console.log(selectedProducts);
+  } while (selectedProducts < 1 || selectedProducts > products.length);
+
+  const choosenProducts = products[selectedProducts - 1];
+  do {
+    var quantity = Number(prompt(`Input quantity:`));
+
+    if (quantity > choosenProducts.stock) {
+      alert(`insufficient product quantity`);
+    }
+    // console.log(selectedProducts);
+  } while (quantity > choosenProducts.stock);
+
+  let totalPrice = quantity * choosenProducts.price;
+
+  alert(`${totalPrice}`);
+
+  // refactor with the notes
+</script>
