@@ -8,15 +8,49 @@
   }
 
   const products = [
-    new product(`Indomie`, 3100, 100),
-    new product(`Pepsodent`, 19000, 200),
-    new product(`PopMie`, 4000, 300),
+    new product(`Indomie`, 3100, 10),
+    new product(`Pepsodent`, 19000, 20),
+    new product(`PopMie`, 4000, 30),
   ];
 
   let printProduct = "";
   products.forEach((item, index) => {
-    printProduct += index + 1 + ". " + item?.name + ". " + item?.stock + "\n";
+    printProduct +=
+      index +
+      1 +
+      ". " +
+      item?.name +
+      ". Harga: RP" +
+      item?.price +
+      ". Stock: " +
+      item?.stock +
+      "\n";
   });
 
-//   not done
+  let selProduct;
+  do {
+    selProduct = prompt(printProduct + "\n select the product by number");
+
+    if (selProduct < 1 || selProduct > products.length) {
+      alert(`product not found`);
+    }
+  } while (selProduct < 1 || selProduct > products.length);
+
+  let qtyProduct;
+  let idxProduct = selProduct - 1;
+  do {
+    qtyProduct = prompt(
+      products[idxProduct].name +
+        `. Stock: ` +
+        products[idxProduct].stock +
+        `\n Input quantity`,
+    );
+
+    if (qtyProduct > products[idxProduct].stock) {
+      alert(`invalid`);
+    }
+  } while (qtyProduct > products[idxProduct].stock);
+
+  let totalPrice = qtyProduct * products[idxProduct].price;
+  alert(totalPrice);
 </script>
